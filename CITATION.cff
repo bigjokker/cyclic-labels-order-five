@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below when using its theorem or finite checks."
+title: "Order-five symmetries of cyclic labels on rank-four lattices"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "Preprint and exact Python checks. An order-five symmetry modulo sign of the label counts at every norm, for a surjective cyclic label on a positive definite rank-four lattice, is induced by an isometry. Includes an application to five gluings along a variable orthogonal axis. MIT covers the code. CC BY 4.0 covers the paper and documentation."
+keywords:
+  - "quadratic forms"
+  - "theta series"
+  - "lattice isometries"
+  - "computer-assisted proof"
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "bigjokker"
+  title: "Order-five symmetries of cyclic labels on rank-four lattices"
+  year: 2026
+  version: "1.0.0"
+  notes: "Computer-assisted preprint with reproducible finite checks. Edition dated 24 December 2026."

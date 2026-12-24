@@ -1,0 +1,362 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,71,94}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\setlength{\headheight}{15pt}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\sffamily\color{ink}Cyclic labels in rank four\hfil bigjokker\enspace / \enspace 1.0.0}%
+ \def\@oddfoot{\hfil\small\sffamily\thepage\hfil}%
+ \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\hypersetup{pdftitle={Order-five symmetries of cyclic labels on rank-four lattices},pdfauthor={bigjokker}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Finite check}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\emergencystretch=1em
+\title{\vspace{-2em}\color{ink}Order-five symmetries of cyclic labels\\on rank-four lattices}
+\author{bigjokker}
+\date{24 December 2026 \quad$\cdot$\quad Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Label a rank-four lattice by a surjective homomorphism to $\Z/m$. Suppose a unit $a$ of order five modulo sign preserves the number of vectors of each length in each label. We prove that a lattice isometry induces multiplication by $a$. The proof works for every modulus and every positive definite real metric. We construct a basis from short vectors, using a finite exact computation on the two perfect cone types in dimension four. As an application, if the gluings along a variable orthogonal axis associated to $1$ and $a$ have equal theta series on an open interval of axial weights, the five gluings for $1,a,\ldots,a^4$ are mutually isometric at each positive weight.
+\end{abstract}
+
+\section{Question and result}
+A lattice isometry that permutes labels preserves the number of vectors of each length in each corresponding class. Can these counts force one isometry to work for \emph{all} lengths? We answer this question for a cyclic label and a multiplier of order five modulo sign.
+
+Let $P$ be a free abelian group of rank four and $Q$ a positive definite real quadratic form on $P\otimes\R$. Write $B$ for the associated bilinear form, with $Q(x)=B(x,x)$. An isometry here is a group automorphism preserving $Q$. Fix a surjective homomorphism $\ell:P\to\Z/m$ for $m\ge2$ and put
+\[
+ T_j(t)=\sum_{\ell(x)=j}\exp(-\pi tQ(x)),\qquad t>0.
+\]
+These functions record the counts at each squared length, called a norm below. Equality of the functions is equivalent to equality of the counts. Indeed, there are finitely many vectors below any bound, so a least disagreement would give a nonzero leading term as $t\to\infty$. Negation gives $T_j=T_{-j}$.
+
+\begin{theorem}\label{thm}
+Suppose $a\in(\Z/m)^\times$ has order five in $(\Z/m)^\times/\{\pm1\}$. Then $T_j=T_{aj}$ for every $j$ if and only if there is $U\in\Aut(P,Q)$ with $\ell(Ux)=a\ell(x)$ for every $x$.
+\end{theorem}
+
+The reverse implication follows by reindexing. For the forward direction we may replace $a$ by $-a$ so that $a^5=1$, compensating at the end by negation. Some prime power $p^k$ exactly dividing $m$ \emph{detects order five}, meaning that $a\bmod p^k$ has order five. For $p\ne5$ reduction modulo $p$ still detects it, since the kernel on units has $p$-power order. Thus $p=11$ or $p\ge31$ with $p\equiv1\bmod5$. Section~\ref{small} excludes the hypothesis when a power of five detects order five.
+
+\newpage
+\section{From a label symmetry to five gluings}\label{liftsection}
+For an axial weight $N>0$ and a unit $c$ consider
+\[
+ L_c=\{(x,z)\in P\oplus\Z:z\equiv c\ell(x)\pmod m\},\qquad
+ Q_N(x,z)=Q(x)+Nz^2 .
+\]
+The ordinary theta series of this lattice is
+\[
+ \Theta_c(t,N)=\sum_{z\in\Z} e^{-\pi tNz^2}T_{c^{-1}z}(t).
+\]
+\begin{corollary}\label{lift}
+Let $a$ be as in Theorem~\ref{thm}. If $\Theta_1(t,N)=\Theta_a(t,N)$ for all $t>0$ and all $N$ in a nonempty open interval of positive weights, then $L_1,L_a,\ldots,L_{a^4}$ are mutually isometric at every $N>0$.
+\end{corollary}
+\begin{proof}
+For fixed $t$, expand in $q=e^{-\pi tN}$. This converges in $|q|<1$, so equality on the interval gives equality of coefficients. For $z>0$ the coefficient of $q^{z^2}$ is $2T_{c^{-1}z}(t)$. As $z$ runs through the positive integers, this gives $T_j=T_{a^{-1}j}$ for every residue $j$. Apply Theorem~\ref{thm} and use $(x,z)\mapsto(Ux,z)$ from $L_c$ to $L_{ca^{-1}}$. Negating the axis also identifies $L_c$ and $L_{-c}$.
+\end{proof}
+
+More generally, equality for $c,c'$ on an interval is equivalent to $T_j=T_{(c/c')j}$ for all $j$, by the same expansion. The corollary concerns the five powers of one unit of order five modulo sign, with $P,Q,\ell$ fixed. It leaves open arbitrary sets of five multipliers, equality at a single exceptional weight and the maximum multiplicity in rank five.
+
+\subsection*{Two examples at 31}
+Use integer potentials $x_0,\ldots,x_4$ modulo constants. Set
+\[
+ Q(x)=\sum_{i<j} w_{ij}(x_i-x_j)^2,\qquad
+ \ell(x)=\sum_{i=0}^4 2^i x_i\bmod31.
+\]
+The row sums to zero modulo 31. Give the edges of the cycle $0,1,2,3,4,0$ weight 2 and its diagonals weight 3. Sending vertex $i$ to $i+1$ preserves $Q$ and multiplies the label by 2. This gives the isometry in the theorem directly.
+
+Now start with all weights 2. Add 1 on $01,23$ and subtract 1 on $12,03$. All singleton cuts have norm 8 and their labels form a complete orbit up to sign. The next shell consists of cuts $01$ and $23$, with norm 10 and labels 3 and 12 up to sign. Multiplication by 2 fails there. Indeed the other pair cuts cost at least 12, and a potential of range at least two costs at least 16 by the decomposition below. Matching the shortest shell alone would give the wrong prediction.
+
+\subsection*{Proof strategy}
+Summing over labels with the same reduction preserves the assumed identities. Call a vector \emph{visible} when $\ell(x)\ne0\bmod p$. In a visible shell (the visible vectors at one norm) count each line $\{x,-x\}$ once. A shell \emph{balances} when the counts of labels up to sign are invariant under multiplication by $a$. The next two sections give the common finite method. Sections~\ref{large}--\ref{small} use it to prove Theorem~\ref{thm}. The examples in Section~\ref{worked} can also be read first.
+
+\newpage
+\section{A finite supply of short vectors}
+We use Voronoi's perfect cone decomposition \cite{Vor}, with the rank-four cover given explicitly by Hulek and Sankaran \cite[preprint, p.~4, $\Pi_1(4)$ and $\Pi_2(4)$]{HS}. Up to integral change of basis, $Q$ is a sum of squares of the following linear forms with \emph{nonnegative real} coefficients. We always require positive definiteness, including when some coefficients vanish.
+\begin{description}
+\item[A.] On $\Z^5/\Z\mathbf 1$ take $x_i-x_j$ for $0\le i<j\le4$. Setting $x_4=0$ gives integral coordinates. Labels are five entries summing to zero modulo the modulus.
+\item[D.] On $\{x\in\Z^4:x_i\equiv x_j\bmod2\}$ take $x_i\pm x_j$ for $i<j$. Use the basis $2e_0,2e_1,2e_2,\mathbf1$. Its index in $\Z^4$ is 8. At odd modulus every label therefore extends uniquely to an ambient row. At even modulus it need not extend. We use rows only at odd prime powers and return to the full label using counts on $P$. To see the second chart in the cited coordinates, set
+\[
+ (X_1,X_2,X_3,X_4)=\tfrac12(x_0+x_1,x_0-x_1,x_0+x_2,x_0+x_3).
+\]
+This is an integral isomorphism to $\Z^4$. The twelve forms of the second cone become our forms up to signs and a common factor $1/2$. The twelve squares span a ten-dimensional space. A metric may have several weight vectors. The proof works with any one, and the search allows all.
+\end{description}
+
+In A split a potential into its successive nonconstant level indicators. Up to sign these are 15 rays, the singleton and pair cuts. The number of summands, or \emph{height}, is the range. In D use a signed permutation to arrange the entries as $a\ge b\ge c\ge d\ge0$. The four rays
+\[
+ (2,0,0,0),\quad(2,2,0,0),\quad(1,1,1,-1),\quad(1,1,1,1)
+\]
+occur with coefficients $(a-b)/2,(b-c)/2,(c-d)/2,(c+d)/2$. Undo the signed permutation. This gives 24 possible rays up to sign. Height is $(a+c)/2$.
+
+Each linear form has a common weak sign on the summands. Every nonempty subsum is nonzero. Deleting a nonempty proper subcollection lowers the norm by at least the norm of the deleted sum. Heights of partial sums add in the same chamber. In D the last coordinate of a partial sum may have either sign, with absolute value at most the third.
+
+\begin{lemma}\label{height}
+The first visible shell consists of rays. If earlier visible shells have height at most $d$ and $h=d+1<p$, the next visible shell has height at most $h$.
+\end{lemma}
+\begin{proof}
+A visible vector has a visible summand. For the second assertion, suppose the next vector has more than $h$ summands. Every subcollection of size $h$ has smaller norm and height $h$, hence label zero modulo $p$. Exchanging one summand shows all summands have the same label. Multiplication by $h$ is invertible modulo $p$, so this label is zero, a contradiction.
+\end{proof}
+\newpage
+\section{How the finite checks cover ties and boundaries}\label{faces}
+A \emph{profile} $f(v)$ lists the squares of all chart evaluations of $v$. For a vector $w$ of chart weights its norm is $w\cdot f(v)$. We retain each candidate line separately, including lines with equal profiles on a face. The code uses integers throughout, with exact fractions in one change of coordinates.
+
+By Lemma~\ref{height} we need only heights through three. The corresponding enumeration in \texttt{charts.py} uses potentials in $[0,h]$ with minimum zero in A and common-parity entries in $[-2h,2h]$ in D. A candidate is visible, is new and has every visible proper partial sum in an earlier shell. A line that fails this test cannot attain the next visible minimum.
+
+\subsection*{Closed cones and strict tests}
+Let $t$ be the proposed new level. In the nonnegative orthant $(t,w)$ tie each previous shell, impose weak ordering of previous levels up to $t$, and require $w\cdot f(v)\ge t$ for all candidates. A true next shell gives a point in this cone. Rebuilding the cone at each step can keep superfluous cases, which the subsequent tests must also settle.
+
+On each generating ray record the indices where $w\cdot f(v)=t$. For any sum of rays with positive coefficients, the resulting set of equalities is the intersection of those sets. Start with sets on rays having $t>0$, intersect successively with each ray's set, and discard sets of size below five. Each necessary test in Sections~\ref{large}--\ref{small} requires a positive multiple of five lines in a nonempty visible shell. Intersections include rays with $t=0$.
+
+For each retained set of size divisible by five, sum \emph{all} rays containing it. Verify the contact set, require strict order from zero through all levels and test positive definiteness. If any point realizes the set with the required strict conditions, this sum does too. For strict linear inequalities this follows from nonnegativity of their gaps. For positive definiteness it follows because the kernel of a sum of positive semidefinite forms is the intersection of their kernels. Testing the support with every positive weight set to 1 suffices.
+
+\subsection*{Obtaining the rays}
+The function \texttt{generators} in \texttt{cones.py} starts with the coordinate axes. On inserting a homogeneous inequality it retains the rays on the allowed side and adds the crossing of the cutting hyperplane with each two-dimensional face having rays on opposite sides. An equation retains only rays on the hyperplane and the new crossings. To justify completeness, the least old face containing a new extreme ray has a relative interior point on the cutting plane. Its dimension drops by one on a proper cut, so it has dimension two. Two distinct old rays span such a face precisely when the inequality constraints (including coordinate signs) tight on both are simultaneously tight on just those two old rays. This also applies inside a proper linear span. The implementation stores incidences as bit sets and divides each crossing vector by its content.
+
+\newpage
+\section{Primes larger than eleven}\label{large}
+Write $\bar\ell$ for the label reduced to $\F_p$, with $p\ge31$ detecting order five. Each visible shell is a multiset of full five-cycles of sign labels. We call five lines selected with one representative of each sign label of such a cycle an \emph{orbit selection}. This makes no assumption of a geometric symmetry.
+
+\begin{claim}\label{orbit}
+If the first visible shell balances, every chart ray is visible. The shell has five or ten lines. Any orbit selection can be oriented and ordered as $v_0,\ldots,v_4$ with labels $r z^i$ modulo $p$, where $z$ generates the order-five group, such that $\sum v_i=0$ and any four form an integral basis.
+\end{claim}
+
+Here and below a finite check means an exhaustive part of the proof reproduced by the supplied source. We give the derivation and numerical checkpoints below.
+
+\paragraph{Vanishing rays.}
+The maximum absolute $4$-row minor of the rays in integral basis coordinates is 3 in A and 8 in D. Thus every subset has the same rank over $\mathbb Q$ and $\F_p$ for every $p\ge31$, by extending independent rows to a basis over $\mathbb Q$ using chart rays. The zero rays are those with label zero modulo $p$. A possible set of zero rays consists exactly of all chart rays in its span. Conversely every such proper span gives that zero pattern over $\F_{31}$. In its annihilator one must avoid at most 24 proper subspaces. Each contains at most $1/31$ of the annihilator. This justifies enumerating the patterns once at 31.
+
+Quotient by permutations in A. In D use the group of order 1152 generated by signed permutations and the reflection $x\mapsto x-\tfrac12(\sum x_i)\mathbf1$. The reflection preserves common parity and permutes the linear forms up to sign. For each zero pattern enumerate the first-shell sets of Section~\ref{faces}. Only sizes 5 and 10 occur after the divisibility test.
+
+\paragraph{Relations.}
+In each such set take every five-subset. Select independent rows greedily among the zero rays first and the five chosen rays next. Extend to four independent rows. Express each rejected chosen ray in that basis by determinants. Discard zero-ray terms in this equation for labels. The extra basis rows have zero coefficients. Divide each resulting row $c$ of five coefficients by its content, which divides the nonzero basis determinant. This determinant is a unit modulo $p$, so these relations still express every rejected chosen row modulo $p$. Any actual assignment must satisfy them all.
+
+Divide by the first chosen label. Its value becomes 1, and the second must be $\pm z$ for some primitive fifth root $z$. The rest are signed permutations of $z^2,z^3,z^4$. Thus there are $2^4\cdot 3!=96$ assignments, allowing the choice of $z$ to vary. For each assignment every relation gives a polynomial $C$ of degree at most four vanishing at $z$. If $C$ is a multiple of $\Phi_5=1+X+\cdots+X^4$, all its coefficients are equal. Otherwise $p$ must divide the nonzero integer $\prod_{\Phi_5(\xi)=0} C(\xi)$.
+
+\newpage
+\subsection*{Certificate for Finite check~\ref{orbit}}
+For coefficients $c_i$ of $C$ in power order let $s_j=\sum_i c_i c_{i+j}$ with subscripts modulo five. Pairing conjugate roots gives the integer
+\[
+ (s_0-s_2)^2-(s_0-s_2)(s_1-s_2)-(s_1-s_2)^2.
+\]
+Indeed $\xi+\xi^{-1}$ satisfies $Y^2+Y-1=0$. Any root in $\F_p$ of both $\Phi_5$ and $C$ makes the product zero modulo $p$. Take the gcd of the integers for all the relations. When positive, check each prime divisor $p\equiv1\bmod5$ above 11 for a \emph{common} primitive root of all the polynomials. When zero, each relation has equal coefficients after the signed permutation. This test is implemented in \texttt{prime.py}.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantity & A & D\\
+\midrule
+Zero patterns before symmetry &116&267\\
+Representatives &9&11\\
+Five-line contact sets &975&5,838\\
+Ten-line contact sets &20&166\\
+Five-subsets examined with incidence &6,015&47,670\\
+Subsets passing with no zero rays &145&624\\
+Subsets passing with some zero rays &0&48\\
+Sets with an admissible selection after the zero-ray test &13&96\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance $975+20\binom{10}{5}=6,015$. Counts use one zero pattern per symmetry orbit. A passing incidence counts a subset in its contact set, so a subset may recur. The 145 and 624 incidences involve 103 and 336 distinct subsets, respectively. A label test without the contact conditions would not suffice.
+
+With some zero rays, the only surviving subsets occur in ten-line sets in D and allow just 31 and 41. All 48 have a single zero ray of type $(2,2,0,0)$. No complementary five-subset allows a common root, even if allowed a different prime above 11. See \texttt{VERIFY.md} for the distinction between sharing a prime and sharing a root. A balanced ten-line multiset would split into two orbit selections, possibly of the same label orbit. This excludes all these sets.
+
+With no zero rays, every surviving subset has rank four, basis determinant $\pm1$, one relation with coefficients of absolute value one and only the zero-gcd alternative. For any admissible assignment, orient the five vectors to remove the label signs. All coefficients in the resulting relation are equal, so the five oriented vectors sum to zero. Replacing a basis vector by the fifth preserves unimodularity. This proves Finite check~\ref{orbit}.
+
+\subsection*{A consequence for ordinary minima}
+Every nonzero lattice vector has norm at least the visible minimum $\mu$ because each chart ray is visible and a vector decomposes conformally. Fix an orbit selection as in Finite check~\ref{orbit}. These five vectors form a \emph{superbase} in the terminology of Conway and Sloane \cite[p.~57]{CS}. We impose no obtuseness condition.
+
+\newpage
+\subsection*{The first unused norm}
+Write $p_{ij}=-B(v_i,v_j)$ and $M=\max_{i<j}p_{ij}$. Since the five vectors sum to zero,
+\[
+ \sum_{j\ne i}p_{ij}=\mu,\qquad
+ \mu/4\le M\le\mu/2,\qquad p_{ij}\ge\mu-3M\ge-M.
+\]
+The upper bound uses $Q(v_i+v_j)\ge\mu$. Equality $p_{ij}=-M$ would force $M=\mu/2$ and all six other edges incident with $i$ or $j$ to have weight $\mu/2$. The six corresponding pair sums and $v_i-v_j$ would then have norm $\mu$. These seven lines lie in distinct pair classes modulo $2P$, different from the five singleton classes. All are visible because the five labels are distinct up to sign. Twelve visible lines at $\mu$ contradict Finite check~\ref{orbit}. Thus $p_{ij}>-M$.
+
+The fifteen nonzero classes modulo $2P$ are represented by the five singleton vectors and their ten pair sums. This follows in any four-vector basis of the superbase, since the remaining vector reduces to the sum of the four. If $x$ and $y$ agree modulo $2P$ and $x\ne\pm y$, then
+\[
+ Q(x)+Q(y)=2Q((x+y)/2)+2Q((x-y)/2)\ge4\mu .
+\]
+All representatives have norm strictly less than $2\mu+2M$. Every other line in their classes therefore has norm strictly larger than $2\mu-2M$. A nonzero vector in $2P$ has norm at least $4\mu$. After subtracting the five selected lines the least remaining norm is consequently $2\mu-2M$, attained exactly by pair sums at edges of weight $M$. This level may equal $\mu$.
+
+These pair sums have labels in the two cycles generated by $r(1+z)$ and $r(1+z^2)$. The cycles are disjoint up to sign. Indeed the ten products over primitive roots for $1+X^2\pm X^i(1+X)$, $0\le i<5$, are
+\[
+ 1,\ 5,\ 5,\ 5,\ 5,\ 11,\ 11,\ 11,\ 11,\ 25
+\]
+in increasing order. None is divisible by $p$. Each cycle has five distinct sign labels. Both are disjoint from the singleton orbit, since $(1+z)(1+z^2)=-z^4$ would otherwise put both cycles in the singleton orbit.
+
+At norm $2\mu-2M$ remove the selected lines if this equals $\mu$. They form a complete orbit, so balance remains. The only remaining lines at this norm are weight-$M$ pair sums, each with a different sign label. Multiplication by $a$ generates each of the two cycles. Hence a whole cycle has weight $M$.
+
+Reorder by a step of two if necessary so that this cycle is adjacent. On the remaining edges put $x_i=p_{i,i+2}$. The equations $x_i+x_{i-2}=\mu-2M$ on an odd cycle force all $x_i$ equal. Hence cyclic shift is an integral isometry. A step multiplies labels modulo $p$ by $z$ or $z^2$. Choose the power $U$ realizing $a$ modulo $p$. At norm $\mu$ each $Uv_i$ is unique with its oriented residue modulo $p$, by the disjointness just proved. The assumed full counts force $\ell(Uv_i)=a\ell(v_i)$ modulo $m$. This proves the assertion on a basis.
+
+\newpage
+\section{Eleven and powers of five}\label{small}
+\subsection*{Rows and tests}
+At 11 or 5 enumerate the nonzero rows up to scalar by setting the first nonzero entry to 1. There are $1+p+p^2+p^3$ rows. Take orbits under the groups generated by the symmetries of Section~\ref{large}. Scaling by a unit permutes all comparison equations. In D one can multiply the reflected row by 2 to clear its denominator. At 5 take all $5^3$ normalized lifts modulo 25 of each representative, keeping the chosen pivot equal to 1. This accounts for every primitive row modulo 25 up to the stated operations.
+
+If 11 detects order five, the five nonzero sign classes modulo 11 must occur equally often in every visible shell. The multiplier 2 generates the sign group for this test. We will realize the actual residue of $a$, with its sign, below.
+
+With $a^5=1$ as in Section~1, if $5^k$ detects order five, then $k\ge2$ and $a=1+s5^{k-1}\bmod 5^k$ with $5\nmid s$. Indeed reduction modulo 5 gives 1 and the binomial expansion gives $v_5((1+5^e u)^5-1)=e+1$ for $e\ge1$ and $5\nmid u$.
+\begin{itemize}
+\item For $k=2$, require constant counts separately in each primitive sign orbit under multiplication by 6, which generates the order-five subgroup.
+\item For $k\ge3$, all five labels of an orbit coincide modulo 25. Each visible sign class modulo 25 must have count divisible by five. This weaker test will suffice.
+\end{itemize}
+The same lift must pass every shell. Both power tests use visibility modulo 5.
+
+\begin{claim}\label{smallcheck}
+The program \texttt{small.py} gives the counts below. $S_i$ counts shell sequences with their row representative. $L_i$ counts these with each surviving row modulo 11 or each surviving normalized lift modulo 25. The last three columns partition $S_2$.
+\end{claim}
+\begin{center}\small
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Test & Chart & Rows$^*$ & $S_1$ & $L_1$ & $S_2$ & $L_2$ & Map & Third & Lines\\
+\midrule
+11 & A & 30 &206&206&43&43&9&30&4\\
+11 & D & 13 &233&233&130&130&4&118&8\\
+25 & A & 8 &44&352&0&0&0&0&0\\
+25 & D & 5 &126&1008&8&64&0&8&0\\
+$5^k,\ k\ge3$ & A & 8 &44&44&0&0&0&0&0\\
+$5^k,\ k\ge3$ & D & 5 &126&126&8&8&0&8&0\\
+\bottomrule
+\end{tabular}\\[3pt]
+$^*$Row orbits before lifting. Third means no balanced third shell.
+\end{center}
+In the third-shell column the procedure of Section~\ref{faces} leaves no contact set satisfying the indicated counts. This excludes every power of five. At the first stage of the test at 25, eight lifts survive per accepted set. The higher-power test leaves one. See \texttt{VERIFY.md} for the transcript.
+
+\newpage
+\subsection*{Lifting the map through 11}
+Let $\mu$ be the first visible norm at 11. For $j\ne0$ modulo 11 define an \emph{oriented} sum
+\[
+ W_j=\sum_{\substack{Q(v)=\mu\\\bar\ell(v)=j}}v\in P .
+\]
+Here $\bar\ell$ is the normalized reduction and $W_{-j}=-W_j$. In the map column the code verifies the following on each second-shell region.
+\begin{enumerate}
+\item Both $(W_j)_{j=1}^4$ and $(W_{2j})_{j=1}^4$ have determinant of absolute value 1 in the chart basis.
+\item The two lists extended to $1\le j\le5$ have identical Gram matrices at every generator of the region. Each comparison is linear in the weights.
+\end{enumerate}
+For the concrete form under consideration the basis map $V$ is therefore an isometry throughout the positive definite region and carries the fifth sum correctly by its inner products. It carries $W_j$ to $W_{2j}$ for all ten residues by negation. Since 2 generates $\F_{11}^\times$, take $U=V^d$ with $2^d\equiv a\bmod11$.
+
+Group the full labels at $\mu$ by their normalized residue $j$. The multiset in group $aj$ is $a$ times the multiset in group $j$. Summing the full labels therefore gives $\ell(W_{aj})=a\ell(W_j)$ in $\Z/m$. The $W_j$ generate $P$, so $U$ realizes $a$ for the original row, even if several vectors have the same residue. Scaling the reduction commutes with multiplication by $a$.
+
+\subsection*{Removing complete lines}
+The last column of Finite check~\ref{smallcheck} consists of twelve regions. In each, up to scale, a transverse triple $(y,z,w)$ of common parity has energy
+\[
+ by^2+cz^2+dw^2,\qquad b>0,\quad c,d\ge b,\quad c+d=3b.
+\]
+The label ignores the remaining coordinate. The following five transverse directions have norm $4b$ and give all five nonzero labels up to sign.
+\[
+ (2,0,0),\qquad (1,\pm1,\pm1).
+\]
+The extra term in the energy has the same distribution on the entire line over each of these vectors. The verification is given on the next page.
+
+Subtract these contributions from all five series. The transverse origin is invisible. The next visible norm is $4\min(c,d)\le6b$, attained with zero axial contribution on at most two transverse directions, $(0,2,0)$ or $(0,0,2)$. They tie precisely when $c=d$. Both have nonzero labels. Every other remaining even vector costs at least $8b$ transversely. A remaining odd vector has an entry of absolute value at least 3 and costs at least $b+c+d+8b=12b$. The remaining counts cannot balance.
+
+\newpage
+\subsection*{Checking the twelve changes of coordinates}
+The routine \texttt{line\_case} verifies the following descriptions on all generating rays, allowing zero coefficients on singular generators. The squared forms and the weak inequalities extend by addition. In the positive definite part, the axial coefficient and the transverse $b$ are strictly positive.
+
+\paragraph{Four A regions.}
+The row is $(0,1,2,3,5)$ and vertex 0 has only one incident edge of positive weight, to a vertex $i$. Set $x=h_0-h_i$ for potential $h$. On the last four vertices take
+\[
+ y=h_1-h_2+h_3-h_4,\quad z=h_1+h_2-h_3-h_4,\quad
+ w=h_1-h_2-h_3+h_4 .
+\]
+The image is $\Z$ times the common-parity triples, by inclusion and determinant 4. The transverse label is $(2,7,3)$. Doubling the energy gives the displayed transverse form plus a positive multiple of $x^2$. Thus all fibres have the same axial contribution.
+
+\paragraph{Eight D regions.}
+In ambient coordinates $(x,y,z,w)$ of common parity the row is $(0,1,2,4)$. Six regions add a positive multiple of $(x\pm u)^2$, where $u$ is one of $y,z,w$. The argument of the square runs over all even integers.
+
+In the other two regions, sum the contributions of all six forms involving $x$. The forms $x\pm z$ have equal weights, as do $x\pm w$, so their mixed terms vanish. The first row of the Gram matrix is proportional to $(9,\pm3,0,0)$. Completing the square gives a positive multiple of $(3x\pm y)^2$ and leaves only the three transverse squares. For fixed $(y,z,w)$ the integer $3x\pm y$ runs over one residue class modulo 6 because $x$ moves in steps of two. On the five indicated fibres the class is $2$ or $-2$, with identical squared values by negation. When $y=0$ the argument can be zero.
+\subsection*{The label check on the transverse triples}
+For clarity the following table lists the labels used in removing the five fibres, each reduced to the smaller of $j$ and $11-j$ for $0\le j\le 10$. The last two columns give the possible next directions.
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Row & $(2,0,0)$ & $(1,1,1)$ & $(1,1,-1)$ & $(1,-1,1)$ & $(1,-1,-1)$ & $(0,2,0)$ & $(0,0,2)$\\
+\midrule
+A & 4&1&5&2&3&3&5\\
+D & 2&4&1&3&5&4&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first five columns exhaust the nonzero sign classes once. In the last two columns neither label vanishes. Removing an equal contribution from each class therefore leaves a nonempty shortest shell supported on at most two classes, contrary to balance. This settles the twelve line regions and completes the proof of Theorem~\ref{thm}.
+
+\newpage
+\section{Two calculations by hand}\label{worked}
+\subsection*{Recovering the isometry at 31}
+Consider the first example of Section~\ref{liftsection}. A singleton $e_i$ has norm $\mu=10$ and label $2^i$. A pair cut has norm $20-2w_{ij}$, so the two possible norms are 14 and 16. Higher potentials have range at least two and cost at least 20 by the level decomposition. Thus the five singletons are the entire first shell up to sign. Their sum vanishes in the potential lattice.
+
+The largest edge weight $M=3$ occurs on the diagonals. The five lines at the first unused norm $2\mu-2M=14$ are represented by $e_i+e_{i+2}$. Their labels $5\cdot 2^i$ form one orbit. In the order $0,2,4,1,3$ these diagonals become the edges of a cycle. The remaining edges all have weight 2. Shifting one step in this order is an isometry and multiplies labels by 4. Its cube gives multiplication by $4^3\equiv 2\bmod 31$.
+
+\subsection*{Why a lift cannot change between shells}
+Use the common-parity lattice D with coordinates $(x,y,z,w)$, label $z+2w\bmod 5$ and
+\[
+ Q=3x^2+4y^2+3z^2+4w^2-2zw .
+\]
+For the higher-power test of Section~\ref{small} consider normalized lifts of the row to modulus 25. The first two visible shells each contain five lines. Their representatives are
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Norm & Four choices of signs & One additional vector\\
+\midrule
+12 & $(\pm1,\pm1,1,1)$ & $(0,0,2,0)$\\
+16 & $(\pm1,\pm1,1,-1)$ & $(0,0,0,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $Q\ge 3x^2+4y^2+2z^2+3w^2$, so it suffices to inspect coordinates of absolute value at most 2. With five lines, divisibility by five requires one sign class. The row $(0,0,1,22)$ works at 12, and $(0,0,1,17)$ works at 16.
+
+To see why no single lift works, write it as $(5u,5v,1,d)$ with $d\equiv2\bmod5$. At 12 the class must be $\{\pm2\}$. Changing one of the two free signs changes the label by a multiple of five. This cannot interchange $2$ and $-2$ modulo 25, so $u=v=0\bmod5$. Then $1+d=\pm2\bmod25$ forces $d=22\bmod25$. At 16 the four lines now have class $\{\pm4\}$ and the last has class $\{\pm6\}$. The same lift fails.
+
+\newpage
+\section{Reproduction and scope}
+The distribution includes the manuscript source, programs and reference output. In the extracted directory use Python with assertions enabled. The complete test uses only the standard library and requires no tables or solver. It was tested with Python 3.11 and 3.12.
+\begin{quote}\ttfamily
+python -I -B integrity.py\\
+python -I -B check.py {-}{-}group examples\\
+python -I -B check.py
+\end{quote}
+The first command checks the copy against \texttt{SHA256SUMS}. The second runs short examples at 31 and 25. The last reconstructs the cases and checks the numerical assertions. It must exit successfully with final line \texttt{PASS all}. Compare the entire transcript with \texttt{EXPECTED.txt}. The reader guide \texttt{VERIFY.md} explains the output and the failure tests.
+
+\subsection*{What the computation establishes}
+\texttt{charts.py} generates vectors and row symmetries. \texttt{cones.py} lists possible simultaneous minima. \texttt{prime.py} checks Finite check~\ref{orbit} by exact arithmetic. \texttt{small.py} checks Finite check~\ref{smallcheck}, including identities on generating rays of the last regions. The proof also requires the geometric reductions, the return from reduced labels to the original modulus, and the coefficient argument for the gluing application.
+
+\subsection*{Research and review}
+The author publishes as bigjokker. OpenAI Codex and Claude, together with AI research assistants working under the names Opus, L-Fable, Neon and Fable522, contributed to the mathematical arguments, programming, testing, writing and internal review. Separate implementations checked the finite cases. This is a computer-assisted preprint. No independent human referee report or line-by-line human verification is claimed.
+
+\begin{thebibliography}{9}
+
+\bibitem{CS}
+J. H. Conway and N. J. A. Sloane,
+\emph{Low-dimensional lattices. VI. Voronoi reduction of three-dimensional lattices},
+Proc. R. Soc. Lond. A \textbf{436} (1992), 55--68.
+\href{https://doi.org/10.1098/rspa.1992.0004}{doi:10.1098/rspa.1992.0004}.
+
+\bibitem{HS}
+K. Hulek and G. K. Sankaran,
+\emph{The nef cone of toroidal compactifications of $\mathcal A_4$},
+Proc. London Math. Soc. (3) \textbf{88} (2004), 659--704.
+\href{https://doi.org/10.1112/S0024611503014564}{doi:10.1112/S0024611503014564}.
+The cone formulas are on p.~4 of \href{https://arxiv.org/pdf/math/0203238v1}{arXiv:math/0203238v1} (22 March 2002).
+
+\bibitem{Vor}
+G. Voronoï,
+\emph{Nouvelles applications des paramètres continus à la théorie des formes quadratiques. Premier mémoire. Sur quelques propriétés des formes quadratiques positives parfaites},
+J. Reine Angew. Math. \textbf{133} (1908), 97--178.
+\href{https://doi.org/10.1515/crll.1908.133.97}{doi:10.1515/crll.1908.133.97}.
+\end{thebibliography}
+\end{document}
