@@ -1,5 +1,7 @@
 # Order-five symmetries of cyclic labels on rank-four lattices
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25617648.svg)](https://doi.org/10.5281/zenodo.25617648)
+
 **bigjokker · Version 1.0.0 · 24 December 2026 · Computer-assisted preprint**
 
 [Read the paper](paper.pdf) · [Follow the proof checks](VERIFY.md) · [TeX source](paper.tex) · [Cite this work](CITATION.cff) · [Licenses](LICENSE.md)
